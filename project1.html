@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Descriptions</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #000000;
+      --secondary-color: #1a0000;
+      --accent-color: #ff004f;
+      --bg-light: #ffffff;
+      --bg-dark: linear-gradient(135deg, #000000 0%, #1a0000 50%, #000000 100%);
+      --text-light: #1e293b;
+      --text-dark: #f1f5f9;
+      --border-light: #e2e8f0;
+      --border-dark: #2d0000;
+      --shadow-light: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-hover: 0 10px 25px -3px rgba(255, 0, 79, 0.15), 0 4px 6px -2px rgba(255, 0, 79, 0.1);
+      --radius: 12px;
+    }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-light);
+      color: var(--text-light);
+      line-height: 1.6;
+      transition: background 0.3s ease, color 0.3s ease;
+      position: relative;
+      overflow-x: hidden;
+    }
+    /* Floating dust particles */
+    .particle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      background: rgba(255, 0, 79, 0.3); /* #ff004f with transparency */
+      border-radius: 50%;
+      pointer-events: none;
+      animation: float 20s infinite linear;
+      z-index: -1;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.5;
+      }
+      90% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 80px 20px;
+      position: relative;
+      z-index: 1;
+    }
+    h1 {
+      text-align: center;
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin-bottom: 60px;
+      background: linear-gradient(135deg, var(--accent-color), #e6003b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .project-card {
+      background-color: white;
+      border: 2px solid var(--accent-color);
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: var(--shadow-light);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      margin-bottom: 40px;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeInUp 0.8s ease forwards;
+      position: relative;
+      overflow: hidden;
+      color: var(--text-light);
+    }
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-color), #e6003b);
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .project-card h2 {
+      margin-top: 0;
+      font-size: 2.25rem;
+      font-weight: 600;
+      color: var(--primary-color);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .project-card h2 i {
+      color: var(--accent-color);
+    }
+    textarea.summary {
+      width: 100%;
+      font-size: 1rem;
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      resize: vertical;
+      margin-top: 16px;
+      font-family: inherit;
+      transition: border-color 0.2s ease;
+      background: #fafbfc;
+      color: var(--text-light);
+    }
+    textarea.summary:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      background: white;
+    }
+    .char-count {
+      text-align: right;
+      font-size: 0.875rem;
+      color: #64748b;
+      margin-top: 8px;
+    }
+    .tagSearch {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      margin-top: 24px;
+      width: 100%;
+      font-size: 1rem;
+      background: #fafbfc;
+      color: var(--text-light);
+      transition: border-color 0.2s ease;
+    }
+    .tagSearch:focus {
+      outline: none;
+      border-color: var(--accent-color);
+    }
+    .tags {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      background-color: #f1f5f9;
+      color: var(--text-light);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+    .tag:hover {
+      background-color: var(--accent-color);
+      color: white;
+      transform: translateY(-1px);
+    }
+    .tag.hidden {
+      display: none;
+    }
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+    button {
+      background: linear-gradient(135deg, var(--accent-color), #e6003b);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 4px rgba(255, 0, 79, 0.2);
+    }
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(255, 0, 79, 0.3);
+    }
+    .details {
+      display: none;
+      margin-top: 24px;
+      font-size: 0.95rem;
+      background-color: #f8fafc;
+      padding: 24px;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent-color);
+      color: var(--text-light);
+    }
+    .details p {
+      margin-bottom: 16px;
+      color: #475569;
+    }
+    .details ul {
+      list-style: none;
+      padding: 0;
+    }
+    .details li {
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-light);
+    }
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 0.9rem;
+      margin-top: 80px;
+      color: #64748b;
+      border-top: 1px solid var(--border-light);
+      position: relative;
+      z-index: 1;
+    }
+    .dark-mode {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+    }
+    .dark-mode .project-card {
+      background-color: var(--secondary-color);
+      border-color: var(--accent-color);
+      color: var(--text-dark);
+    }
+    .dark-mode .project-card h2 {
+      color: var(--text-dark);
+    }
+    .dark-mode .tag {
+      background-color: var(--border-dark);
+      color: var(--text-dark);
+    }
+    .dark-mode .tag:hover {
+      background-color: var(--accent-color);
+      color: #000;
+    }
+    .dark-mode textarea.summary,
+    .dark-mode .tagSearch {
+      background: #2d0000;
+      border-color: var(--border-dark);
+      color: var(--text-dark);
+    }
+    .dark-mode textarea.summary:focus,
+    .dark-mode .tagSearch:focus {
+      background: #3d0000;
+    }
+    .dark-mode .details {
+      background-color: #2d0000;
+      color: var(--text-dark);
+    }
+    .dark-mode .details p {
+      color: #ff66a3;
+    }
+    .dark-mode .details li {
+      color: var(--text-dark);
+    }
+    .dark-mode button {
+      background: linear-gradient(135deg, var(--accent-color), #e6003b);
+      color: white;
+    }
+    .dark-mode footer {
+      color: #ff66a3;
+      border-top-color: var(--border-dark);
+    }
+    .dark-mode .char-count {
+      color: #ff66a3;
+    }
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: linear-gradient(135deg, var(--accent-color), #e6003b);
+      color: white;
+      padding: 16px 24px;
+      border-radius: var(--radius);
+      font-weight: 500;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 1000;
+      box-shadow: var(--shadow-hover);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .back-wrapper {
+      text-align: center;
+      margin-top: 60px;
+    }
+    .back-btn {
+      background: linear-gradient(135deg, var(--primary-color), #333333);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 1rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-light);
+    }
+    .back-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+    @media (max-width: 768px) {
+      .container {
+        padding: 60px 16px;
+      }
+      h1 {
+        font-size: 2.5rem;
+      }
+      .project-card {
+        padding: 24px;
+      }
+      .project-card h2 {
+        font-size: 1.75rem;
+      }
+      .controls {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating particles -->
+  <script>
+    // Create multiple particles
+    for (let i = 0; i < 100; i++) {
+      const particle = document.createElement('div');
+      particle.classList.add('particle');
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.animationDelay = Math.random() * 20 + 's';
+      particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+      document.body.appendChild(particle);
+    }
+  </script>
+  <div class="container">
+    <h1><i class="fas fa-rocket"></i> Project Descriptions</h1>
+
+    <!-- ========== Project 1: Portfolio Website ========== -->
+    <div class="project-card">
+      <h2><i class="fas fa-briefcase"></i> Portfolio Website</h2>
+      <textarea class="summary" rows="4" data-key="project:portfolio">A personal portfolio website showcasing my skills, projects, and contact info. Built with HTML, CSS, and JavaScript. Responsive, animated, and designed to impress.</textarea>
+      <div class="char-count">Characters: 138</div>
+      <input type="text" class="tagSearch" placeholder="Search tags..." oninput="filterTags(this)"/>
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Responsive</span>
+        <span class="tag">UI/UX</span>
+      </div>
+      <div class="controls">
+        <button onclick="toggleDetails(this)"><i class="fas fa-eye"></i> Show Details</button>
+        <button onclick="copySummary(this)"><i class="fas fa-copy"></i> Copy Summary</button>
+        <button onclick="toggleDarkMode()"><i class="fas fa-moon"></i> Toggle Mode</button>
+        <button onclick="saveSummary(this)"><i class="fas fa-save"></i> Save Summary</button>
+      </div>
+      <div class="details">
+        <p>This dynamic portfolio website showcases my expertise through dedicated sections for <strong>About Me</strong>, <strong>Skills</strong>, <strong>Projects</strong>, and <strong>Contact</strong>. It boasts captivating animations. Crafted to deliver a memorable and engaging experience, it leaves a bold, lasting impression on visitors and potential clients.</p>
+      </div>
+    </div>
+
+    <!-- ========== Project 2: AI Assistant ========== -->
+    <div class="project-card">
+      <h2><i class="fas fa-robot"></i> AI Assistant</h2>
+      <textarea class="summary" rows="4" data-key="project:ai-assistant">An intelligent AI assistant built with the MERN stack (MongoDB, Express.js, React, Node.js). It leverages natural language processing for conversational interactions, automates routine tasks, and provides personalized recommendations based on user behavior.</textarea>
+      <div class="char-count">Characters: 0</div>
+      <input type="text" class="tagSearch" placeholder="Search tags..." oninput="filterTags(this)"/>
+      <div class="tags">
+        <span class="tag">MERN Stack</span>
+        <span class="tag">MongoDB</span>
+        <span class="tag">Express.js</span>
+        <span class="tag">React</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">AI</span>
+        <span class="tag">NLP</span>
+        <span class="tag">Automation</span>
+        <span class="tag">Personalization</span>
+      </div>
+      <div class="controls">
+        <button onclick="toggleDetails(this)"><i class="fas fa-eye"></i> Show Details</button>
+        <button onclick="copySummary(this)"><i class="fas fa-copy"></i> Copy Summary</button>
+        <button onclick="toggleDarkMode()"><i class="fas fa-moon"></i> Toggle Mode</button>
+        <button onclick="saveSummary(this)"><i class="fas fa-save"></i> Save Summary</button>
+      </div>
+      <div class="details">
+        <p>This AI assistant revolutionizes user interaction with smart, responsive features. Powered by the <strong>MERN stack</strong> for full-stack development, it combines <strong>MongoDB</strong> for flexible data handling, <strong>Express.js</strong> and <strong>Node.js</strong> for efficient backend APIs, and <strong>React</strong> for an engaging frontend.</p>
+        <ul>
+          <li><i class="fas fa-comments"></i> Natural language processing for intuitive conversations</li>
+          <li><i class="fas fa-cogs"></i> Task automation to streamline workflows</li>
+          <li><i class="fas fa-star"></i> Personalized recommendations using machine learning insights</li>
+          <li><i class="fas fa-mobile-alt"></i> Real-time responses and adaptive learning</li>
+          <li><i class="fas fa-shield-alt"></i> Secure user data management and privacy controls</li>
+        </ul>
+        <p>Engineered for high performance, scalability, and a seamless user experience.</p>
+      </div>
+    </div>
+    
+    <!-- ========== Project 3: Hospital Management System ========== -->
+    <div class="project-card">
+      <h2><i class="fas fa-hospital"></i> Hospital Management System</h2>
+      <textarea class="summary" rows="6" data-key="project:hms">The Hospital Management System is a web-based solution developed using Servlet, JSP, and MySQL. It simplifies hospital operations by managing patient registration, doctor details, and appointment scheduling. Admins can monitor hospital activities, while doctors and patients interact through a secure portal. The system also maintains medical records, billing, and provides role-based access to ensure data security and efficient healthcare management.</textarea>
+      <div class="char-count">Characters: 0</div>
+      <input type="text" class="tagSearch" placeholder="Search tags..." oninput="filterTags(this)"/>
+      <div class="tags">
+        <span class="tag">Servlet</span>
+        <span class="tag">JSP</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">Admin Control</span>
+        <span class="tag">Doctor</span>
+        <span class="tag">Patient</span>
+        <span class="tag">Appointments</span>
+      </div>
+      <div class="controls">
+        <button onclick="toggleDetails(this)"><i class="fas fa-eye"></i> Show Details</button>
+        <button onclick="copySummary(this)"><i class="fas fa-copy"></i> Copy Summary</button>
+        <button onclick="toggleDarkMode()"><i class="fas fa-moon"></i> Toggle Mode</button>
+        <button onclick="saveSummary(this)"><i class="fas fa-save"></i> Save Summary</button>
+      </div>
+      <div class="details">
+        <p>This Hospital Management System streamlines healthcare operations with <strong>Servlet</strong> and <strong>JSP</strong> for dynamic web functionality, <strong>MySQL</strong> for secure data management, and role-based access for admins, doctors, and patients to ensure efficient hospital administration.</p>
+        <ul>
+          <li><i class="fas fa-user-md"></i> Doctor and patient registration & management</li>
+          <li><i class="fas fa-calendar-alt"></i> Appointment scheduling and tracking</li>
+          <li><i class="fas fa-folder"></i> Secure storage of patient medical records</li>
+          <li><i class="fas fa-pills"></i> Prescription and treatment management</li>
+          <li><i class="fas fa-lock"></i> Role-based access for admin, doctors, and patients</li>
+        </ul>
+        <p>Designed for scalability, responsiveness, and an intuitive UX.</p>
+      </div>
+    </div>
+
+    <!-- ========== Project 4: Food Delivery App ========== -->
+    <div class="project-card">
+      <h2><i class="fas fa-utensils"></i> Food Delivery App</h2>
+      <textarea class="summary" rows="4" data-key="project:food-delivery">A comprehensive food delivery platform built with the MERN stack (MongoDB, Express.js, React, Node.js). Users can browse restaurant menus, place orders, track deliveries in real-time, and manage payments securely. Features include user reviews, promo codes, and admin dashboard for restaurant management.</textarea>
+      <div class="char-count">Characters: 0</div>
+      <input type="text" class="tagSearch" placeholder="Search tags..." oninput="filterTags(this)"/>
+      <div class="tags">
+        <span class="tag">MERN Stack</span>
+        <span class="tag">MongoDB</span>
+        <span class="tag">Express.js</span>
+        <span class="tag">React</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">Food Delivery</span>
+        <span class="tag">E-commerce</span>
+        <span class="tag">Real-time Tracking</span>
+        <span class="tag">Payments</span>
+        <span class="tag">Reviews</span>
+      </div>
+      <div class="controls">
+        <button onclick="toggleDetails(this)"><i class="fas fa-eye"></i> Show Details</button>
+        <button onclick="copySummary(this)"><i class="fas fa-copy"></i> Copy Summary</button>
+        <button onclick="toggleDarkMode()"><i class="fas fa-moon"></i> Toggle Mode</button>
+        <button onclick="saveSummary(this)"><i class="fas fa-save"></i> Save Summary</button>
+      </div>
+      <div class="details">
+        <p>This food delivery app connects hungry customers with local restaurants effortlessly. Developed using the <strong>MERN stack</strong>, it utilizes <strong>MongoDB</strong> for scalable data storage, <strong>Express.js</strong> and <strong>Node.js</strong> for robust server-side logic, and <strong>React</strong> for a responsive, intuitive interface.</p>
+        <ul>
+          <li><i class="fas fa-pizza-slice"></i> Browse menus and customize orders from multiple restaurants</li>
+          <li><i class="fas fa-map-marker-alt"></i> Real-time order tracking with delivery notifications</li>
+          <li><i class="fas fa-credit-card"></i> Secure payment gateway integration</li>
+          <li><i class="fas fa-star"></i> User reviews and ratings for better choices</li>
+          <li><i class="fas fa-chart-bar"></i> Admin dashboard for restaurant onboarding and analytics</li>
+        </ul>
+        <p>Optimized for mobile-first design, fast performance, and enhanced user satisfaction.</p>
+      </div>
+    </div>
+
+    <!-- Back to Home Button -->
+    <div class="back-wrapper">
+      <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    </div>
+  </div>
+  <footer>
+    &copy; 2025 Pradosmita | Crafted with ❤️ and creativity
+  </footer>
+  <div class="toast" id="toast">Saved successfully!</div>
+
+  <script>
+    // Helpers
+    function getCard(el) {
+      return el.closest(".project-card");
+    }
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+    // Character count per card
+    function updateCharCount(textarea) {
+      const card = textarea.closest(".project-card");
+      const countEl = card.querySelector(".char-count");
+      countEl.textContent = "Characters: " + textarea.value.length;
+    }
+    // Buttons (scoped to their own card)
+    function toggleDetails(btn) {
+      const card = getCard(btn);
+      const details = card.querySelector(".details");
+      const isHidden = getComputedStyle(details).display === "none";
+      details.style.display = isHidden ? "block" : "none";
+      const icon = btn.querySelector("i");
+      btn.innerHTML = isHidden ? '<i class="fas fa-eye-slash"></i> Hide Details' : '<i class="fas fa-eye"></i> Show Details';
+    }
+    function copySummary(btn) {
+      const card = getCard(btn);
+      const ta = card.querySelector(".summary");
+      navigator.clipboard.writeText(ta.value).then(() => showToast("Summary copied!"));
+    }
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark-mode");
+      if (document.body.classList.contains("dark-mode")) {
+        document.querySelectorAll('button[onclick="toggleDarkMode()"] i').forEach(icon => {
+          icon.className = 'fas fa-sun';
+        });
+      } else {
+        document.querySelectorAll('button[onclick="toggleDarkMode()"] i').forEach(icon => {
+          icon.className = 'fas fa-moon';
+        });
+      }
+    }
+    function saveSummary(btn) {
+      const card = getCard(btn);
+      const ta = card.querySelector(".summary");
+      const key = ta.dataset.key || "project:default";
+      localStorage.setItem(key, ta.value);
+      showToast("Saved successfully!");
+    }
+    // Tag filter (works within the card)
+    function filterTags(inputEl) {
+      const card = inputEl.closest(".project-card");
+      const query = inputEl.value.toLowerCase();
+      const tags = card.querySelectorAll(".tag");
+      tags.forEach(tag => {
+        tag.classList.toggle("hidden", !tag.textContent.toLowerCase().includes(query));
+      });
+    }
+    // Init: load saved summaries for ALL cards, attach listeners
+    window.onload = () => {
+      document.querySelectorAll(".summary").forEach(ta => {
+        const key = ta.dataset.key || "project:default";
+        const saved = localStorage.getItem(key);
+        if (saved) ta.value = saved;
+        updateCharCount(ta);
+        ta.addEventListener("input", () => updateCharCount(ta));
+      });
+    };
+  </script>
+</body>
+</html>
